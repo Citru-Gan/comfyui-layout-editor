@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata in this file."
+type: software
+title: "comfyui-layout-editor"
+authors:
+  - name: "Citru-Gan"
+version: "1.0.0"
+repository-code: "https://github.com/Citru-Gan/comfyui-layout-editor"

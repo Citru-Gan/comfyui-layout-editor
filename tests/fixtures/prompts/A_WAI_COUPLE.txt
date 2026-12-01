@@ -1,0 +1,1 @@
+2girls, simple background, white background, standing side by side, looking at viewer, COUPLE(0.00 0.50, 0.00 1.00, 1.00) ((girlA:1.1), (standing on the left:1.2), red hair, green eyes, brown scarf, blue sweater), COUPLE(0.50 1.00, 0.00 1.00, 1.00) ((girlB:1.1), (standing on the right:1.2), blue hair, brown eyes, green scarf, red sweater)
