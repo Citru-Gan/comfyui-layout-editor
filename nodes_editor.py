@@ -1,10 +1,10 @@
 """PC: COUPLE Layout Editor.
 
 Edit character regions on a canvas (drag / resize, or type the numbers). The node writes the COUPLE prompt in the
-thesis format and passes width, height and gutter on, so that one place controls the prompt, the latent size and the
-anchor gutter. The anchoring itself is done by the unchanged PC: COUPLE Layout Anchor (v2) node, which reads the
-COUPLE regions back from this prompt: everything outside the regions plus the gutters where two regions meet is
-anchored for the first steps, overlaps are never anchored.
+coordinate format and passes width, height and gutter on, so that one place controls the prompt, the latent size and
+the anchor gutter. The anchoring itself is done by the layout anchor nodes of this pack, which read the COUPLE regions
+back from this prompt: everything outside the regions plus the gutters where two regions meet is anchored for the
+first steps, overlaps are never anchored.
 """
 import logging
 
@@ -14,7 +14,7 @@ import torch
 from .editor_core import LayoutConfigError, analyse, default_config, load_config, render_preview, stats
 
 log = logging.getLogger("comfyui-couple-layout-editor")
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 DEFAULT_CONFIG = __import__("json").dumps(default_config(), ensure_ascii=False)
 
 
@@ -37,9 +37,9 @@ class CoupleLayoutEditor:
     RETURN_NAMES = ("prompt", "width", "height", "gutter", "layout_preview")
     FUNCTION = "build"
     CATEGORY = "promptcontrol/couple_bg_anchor"
-    DESCRIPTION = ("Edit COUPLE character regions on a canvas. Outputs the COUPLE prompt (thesis format) plus width, height and "
-                   "gutter; the area not covered by any region and the gutters between touching regions are what "
-                   "PC: COUPLE Layout Anchor (v2) will anchor.")
+    DESCRIPTION = ("Edit COUPLE character regions on a canvas. Outputs the COUPLE prompt (coordinate format) plus width, height "
+                   "and gutter; the area not covered by any region and the gutters between touching regions are what the "
+                   "layout anchor nodes will anchor.")
 
     def build(self, layout_config, width, height, gutter):
         try:

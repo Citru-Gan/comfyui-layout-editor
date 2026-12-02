@@ -3,11 +3,11 @@
 Pure Python + numpy (Pillow only for the preview labels), so it can be tested outside ComfyUI.
 
 The editor never computes the anchoring itself for sampling. It only writes the COUPLE prompt; the COUPLE Layout
-Anchor (v2) node of this pack reads that prompt and anchors exactly as in the thesis (v1 / v2 / v2.1).
+Anchor nodes of this pack read that prompt and anchor the area outside the regions plus the gutters.
 The preview here uses the same, unmodified code as that node (couple_regions.py, layout.py, byte-identical to
 comfyui-couple-layout-anchor v2.0.0) so that what the editor shows is what the anchor node will anchor.
 
-Prompt format (identical to the thesis prompts):
+Prompt format (the coordinate format of the example prompts):
     <global prompt>, COUPLE(x1 x2, y1 y2, w) <character 1>, COUPLE(x1 x2, y1 y2, w) <character 2>, ...
 Coordinates are fractions of the canvas, written with 2 decimals, or 3 when needed (e.g. 0.143); weights are multiples of 0.01.
 """
@@ -73,7 +73,7 @@ def clean_text(s) -> str:
 
 
 def default_config() -> dict:
-    """Experiment A of the thesis (WAI v17, two characters, left/right halves)."""
+    """The first example layout: two characters, boxes touching (left / right halves)."""
     return config_from_prompt(
         "2girls, simple background, white background, standing side by side, looking at viewer, "
         "COUPLE(0.00 0.50, 0.00 1.00, 1.00) ((girlA:1.1), (standing on the left:1.2), red hair, green eyes, brown scarf, blue sweater), "

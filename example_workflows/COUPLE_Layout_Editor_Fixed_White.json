@@ -1267,7 +1267,7 @@
         "couple_note_for": 70
       },
       "widgets_values": [
-        "**Layout Editor.** Drag or resize the boxes, or type x1 x2 y1 y2 (fractions 0–1) and the weight. Grey = outside all boxes, red = gutters where two boxes touch: both are anchored in Stage 1. Dark = overlap, never anchored.\n\nIt writes the COUPLE prompt and also sets **width, height and gutter** (edit them here only). *Load reference layout…* loads one of the reference layouts; *Import from an existing COUPLE prompt* reads a COUPLE prompt; *↶ Undo* undoes the last change. Not supported: FEATHER, AND/MASK (regional prompts), pixel coordinates."
+        "**Layout Editor.** Drag or resize the boxes, or type x1 x2 y1 y2 (fractions 0–1) and the weight. Grey = outside all boxes, red = gutters where two boxes touch: both are anchored in Stage 1. Dark = overlap, never anchored.\n\nIt writes the COUPLE prompt and also sets **width, height and gutter** (edit them here only). *Load example layout…* loads one of seven example layouts; *Import from an existing COUPLE prompt* reads a COUPLE prompt; *↶ Undo* undoes the last change. Not supported: FEATHER, AND/MASK (regional prompts), pixel coordinates."
       ],
       "color": "#222",
       "bgcolor": "#000"
@@ -1567,7 +1567,7 @@
       ],
       "size": [
         380,
-        105
+        100
       ],
       "flags": {},
       "order": 0,
@@ -1579,7 +1579,7 @@
         "couple_note_for": 62
       },
       "widgets_values": [
-        "**estimate**: median of the light, low-saturation pixels at the preview's top and side borders; falls back to white if too few qualify. **fixed**: uses *fixed_color*. This workflow uses **fixed** with white (#FFFFFF), the anchor colour for layouts with empty space between the boxes. The colour preview still runs but does not change the result."
+        "**estimate**: median of the light, low-saturation pixels at the preview's top and side borders; falls back to white if too few qualify. **fixed**: uses *fixed_color*. This workflow uses **fixed** with white (#FFFFFF) for a white background. The colour preview still runs but does not change the result."
       ],
       "color": "#222",
       "bgcolor": "#000"
@@ -1891,7 +1891,7 @@
         "couple_note_for": "readme"
       },
       "widgets_values": [
-        "## COUPLE Layout Editor — boxes apart, fixed white\nLoads the *C1 · 2 characters apart* layout (two boxes with empty space between them) and anchors the area outside the boxes with **white** for the first steps, the anchor colour used for this kind of layout.\n\n**For your first image:** select your installed checkpoint in ①, keep the loaded layout and settings, and run. The final image appears in ⑥.\n\nFor layouts whose boxes touch, use the Preview Colour workflow (anchor colour = estimate)."
+        "## COUPLE Layout Editor — boxes apart, fixed white\nLoads the *Two characters · boxes apart (C1)* layout (two boxes with empty space between them) and holds the area outside the boxes at **white** for the first steps.\n\n**For your first image:** select your installed checkpoint in ①, keep the loaded layout and settings, and run. The final image appears in ⑥.\n\nChoose the workflow by background: white → this one; another plain light colour → Preview Colour; scenery → Background Plate."
       ],
       "color": "#222",
       "bgcolor": "#000"
@@ -2405,8 +2405,8 @@
     },
     "couple_layout_editor": {
       "pack": "comfyui-layout-editor",
-      "version": "1.0.0",
-      "loaded_layout": "C1 · 2 characters apart",
+      "version": "1.1.1",
+      "loaded_layout": "Two characters · boxes apart (C1)",
       "anchor_colour": "fixed white"
     },
     "reroutes": [

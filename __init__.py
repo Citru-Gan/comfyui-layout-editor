@@ -1,7 +1,7 @@
 """comfyui-layout-editor: the COUPLE Layout Editor and the layout-anchoring nodes it drives, in one package.
 
 Nodes (menu: promptcontrol/couple_bg_anchor)
-  PC: COUPLE Layout Editor                     nodes_editor.py    editor 1.0.1
+  PC: COUPLE Layout Editor                     nodes_editor.py    editor 1.0.2
   PC: COUPLE Layout Anchor (v2)                nodes_anchor.py    anchor 2.0.0
   PC: COUPLE Layout Release (v2)               nodes_anchor.py    anchor 2.0.0
   PC: COUPLE Layout Anchor (Background Plate)  nodes_plate.py     background-plate anchor 1.0.0 (new in 1.1.0)
@@ -20,7 +20,7 @@ from .nodes_bgcolour import NODE_CLASS_MAPPINGS as _COLOUR, NODE_DISPLAY_NAME_MA
 from .nodes_editor import NODE_CLASS_MAPPINGS as _EDITOR, NODE_DISPLAY_NAME_MAPPINGS as _EDITOR_NAMES
 from .nodes_plate import NODE_CLASS_MAPPINGS as _PLATE, NODE_DISPLAY_NAME_MAPPINGS as _PLATE_NAMES
 
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 WEB_DIRECTORY = "./web/js"
 NODE_CLASS_MAPPINGS = {**_EDITOR, **_ANCHOR, **_PLATE, **_COLOUR}
 NODE_DISPLAY_NAME_MAPPINGS = {**_EDITOR_NAMES, **_ANCHOR_NAMES, **_PLATE_NAMES, **_COLOUR_NAMES}

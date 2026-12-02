@@ -1211,7 +1211,7 @@
         "couple_note_for": 70
       },
       "widgets_values": [
-        "**Layout Editor.** Drag or resize the boxes, or type x1 x2 y1 y2 (fractions 0–1) and the weight. Grey = outside all boxes, red = gutters where two boxes touch: both are anchored in Stage 1. Dark = overlap, never anchored.\n\nIt writes the COUPLE prompt and also sets **width, height and gutter** (edit them here only). *Load reference layout…* loads one of the reference layouts; *Import from an existing COUPLE prompt* reads a COUPLE prompt; *↶ Undo* undoes the last change. Not supported: FEATHER, AND/MASK (regional prompts), pixel coordinates."
+        "**Layout Editor.** Drag or resize the boxes, or type x1 x2 y1 y2 (fractions 0–1) and the weight. Grey = outside all boxes, red = gutters where two boxes touch: both are anchored in Stage 1. Dark = overlap, never anchored.\n\nIt writes the COUPLE prompt and also sets **width, height and gutter** (edit them here only). *Load example layout…* loads one of seven example layouts; *Import from an existing COUPLE prompt* reads a COUPLE prompt; *↶ Undo* undoes the last change. Not supported: FEATHER, AND/MASK (regional prompts), pixel coordinates."
       ],
       "color": "#222",
       "bgcolor": "#000"
@@ -1809,7 +1809,7 @@
         "couple_note_for": "readme"
       },
       "widgets_values": [
-        "## COUPLE Layout Editor — background plate\nLoads the *C1 · 2 characters apart* layout with a scene (**green meadow, blue sky**) instead of a white background. ④ first samples the scene without characters, with its own seed (③ *Background plate seed*). During the first sampling stage the area outside the boxes and the gutters is held at that **background plate** instead of a solid colour; after release, sampling continues across the whole canvas.\n\n**For your first image:** select your installed checkpoint in ①, keep the loaded layout and settings, and run. The final image appears in ⑥.\n\nWrite the same scene in the global prompt (Layout Editor) and in ④ *Background prompt*. Below and beside the boxes the image starts from the plate (here grass); extend a box toward the bottom edge to leave room for a character's lower body. The plate adds one more sampling branch."
+        "## COUPLE Layout Editor — background plate\nLoads the *Two characters · boxes apart (C1)* layout with a scene (**green meadow, blue sky**) instead of a white background. ④ first samples the scene without characters, with its own seed (③ *Background plate seed*). During the first sampling stage the area outside the boxes and the gutters is held at that **background plate** instead of a solid colour; after release, sampling continues across the whole canvas.\n\n**For your first image:** select your installed checkpoint in ①, keep the loaded layout and settings, and run. The final image appears in ⑥.\n\nWrite the same scene in the global prompt (Layout Editor) and in ④ *Background prompt*. Below and beside the boxes the image starts from the plate (here grass); extend a box toward the bottom edge to leave room for a character's lower body. The plate adds one more sampling branch."
       ],
       "color": "#222",
       "bgcolor": "#000"
@@ -2299,8 +2299,8 @@
     },
     "couple_layout_editor": {
       "pack": "comfyui-layout-editor",
-      "version": "1.1.0",
-      "loaded_layout": "C1 · 2 characters apart",
+      "version": "1.1.1",
+      "loaded_layout": "Two characters · boxes apart (C1)",
       "anchor": "background plate"
     },
     "reroutes": [

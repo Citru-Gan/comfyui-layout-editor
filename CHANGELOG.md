@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.1.1
+
+### Changed
+
+- Example layouts now use descriptive names followed by their identifiers; the menu reads **Load example layout…**.
+- The editor's descriptions use general coordinate and layout terminology. Editor component version: **1.0.2**.
+- The three example workflows explain template choice by background content and describe the boxes as layout guidance. Their note text, two note-box heights and descriptive metadata were adjusted.
+- English and Chinese quick-start pages now focus on installation and first use. Detailed controls, sampling, source identifiers and development tests have separate guides.
+
+### Compatibility
+
+- Node registration names, inputs, outputs, prompt contents, region geometry and sampling connections are unchanged. Existing saved layouts and workflows keep their generation settings.
+- The five preserved source modules and the background-plate implementation are unchanged.
+
+### 中文对应
+
+#### 调整
+
+- 示例布局改为“直观名称＋编号”，菜单显示**Load example layout…**。
+- 编辑器说明使用通用坐标和布局术语，编辑器组件版本为**1.0.2**。
+- 三个示例按背景内容说明模板选择，人物框表述为布局引导；调整注释文字、两个注释框高度和说明元数据。
+- 中英文首页聚焦安装与首次使用；控件、采样、来源编号及开发测试分别放入详细说明。
+
+#### 兼容性
+
+- 节点注册名称、输入输出、提示内容、区域几何及采样连线不变，已保存布局和工作流保留原生成设置。
+- 五份保留源码与背景底图实现不变。
+
 ## 1.1.0
 
 ### Added

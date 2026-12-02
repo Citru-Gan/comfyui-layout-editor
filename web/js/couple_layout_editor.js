@@ -1,7 +1,7 @@
 // PC: COUPLE Layout Editor -- canvas UI for ComfyUI.
-// Draw / drag / resize character regions or type the numbers; the editor writes the COUPLE prompt (thesis format) into the
+// Draw / drag / resize character regions or type the numbers; the editor writes the COUPLE prompt (coordinate format) into the
 // hidden layout_config widget. The grey area (outside every region) and the red gutters (where two regions meet) are what
-// PC: COUPLE Layout Anchor (v2) will anchor; they are computed with the same rules as the anchor node (layout_core.js).
+// layout anchor nodes will anchor; they are computed with the same rules as the anchor nodes (layout_core.js).
 import { app } from "../../scripts/app.js";
 import * as L from "./layout_core.js";
 
@@ -131,8 +131,8 @@ export class LayoutEditor {
   // ---------------------------------------------------------------- DOM
   build() {
     injectCss();
-    const presetSel = el("select", { title: "Load a layout from the reference experiments (replaces all characters)" },
-      el("option", { value: "" }, "Load reference layout…"), ...Object.keys(L.PRESETS).map(k => el("option", { value: k }, k)));
+    const presetSel = el("select", { title: "Load an example layout with its prompts (replaces all characters)" },
+      el("option", { value: "" }, "Load example layout…"), ...Object.keys(L.PRESETS).map(k => el("option", { value: k }, k)));
     presetSel.addEventListener("change", () => {
       if (!presetSel.value) return;
       this.pushUndo();
