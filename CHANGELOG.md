@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.1.0
+
+### Added
+
+- **PC: COUPLE Layout Anchor (Background Plate)** (component **1.0.0**): holds the area outside all character boxes and in the gutters at a background plate latent during the first sampling stage, using the same mask geometry as the v2 anchor.
+- `COUPLE_Layout_Editor_Background_Plate.json`: a disjoint two-character layout with a meadow-and-sky background, a separate background prompt and an independent plate seed. The plate uses a full 30-step run before the two-stage main generation.
+- `tests/test_plate.py`: real-tensor comparison with ComfyUI's InvertMask, LatentCompositeMasked and SetLatentNoiseMask; run with ComfyUI's Python and directory.
+- English and Chinese instructions for sampled plates and connecting an existing picture through VAE Encode, plus guidance on colour estimation and seed settings.
+
+### Unchanged
+
+- PC: COUPLE Layout Editor **1.0.1**, PC: COUPLE Layout Anchor (v2) **2.0.0**, PC: COUPLE Layout Release (v2) **2.0.0**, and PC: Background Colour Estimate (v2.1) **2.1.0**.
+- The Preview Colour and Fixed White example workflows from **1.0.0**.
+
+### 中文对应
+
+#### 新增
+
+- **PC: COUPLE Layout Anchor (Background Plate)**（组件**1.0.0**）：第一阶段将所有人物框外及间隔带固定为背景底图潜变量，掩码几何规则与v2锚定相同。
+- `COUPLE_Layout_Editor_Background_Plate.json`：相离双人物、草地与天空背景，设置独立的背景提示和底图种子；先完成30步底图采样，再进行两阶段主生成。
+- `tests/test_plate.py`：以真实张量与ComfyUI的InvertMask、LatentCompositeMasked、SetLatentNoiseMask比较；使用ComfyUI的Python并传入其目录运行。
+- 中英文的生成底图使用说明、已有图片经VAE Encode接入的方法，以及估色和种子设置说明。
+
+#### 保持不变
+
+- 编辑器**1.0.1**、v2纯色锚定**2.0.0**、v2释放**2.0.0**、背景取色v2.1 **2.1.0**。
+- **1.0.0**中的Preview Colour和Fixed White两个示例工作流。
+
 ## 1.0.0
 
 Initial public package combining the visual COUPLE editor with its layout anchoring nodes.

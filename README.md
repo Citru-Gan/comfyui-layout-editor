@@ -4,9 +4,9 @@
 
 A visual COUPLE region editor and layout anchoring nodes for ComfyUI, used with [Prompt Control](https://github.com/asagi4/comfyui-prompt-control).
 
-Package version: **1.0.0**. The editor component is **1.0.1**; the other component versions are listed below.
+Package version: **1.1.0**. The editor component is **1.0.1**; the other component versions are listed below.
 
-Draw character boxes, write their prompts, and pass one shared layout to text encoding and layout anchoring. The package includes the editor, background-colour estimation, an anchor node, a release node, and two example workflows. The editor defines input regions; these are not guaranteed boundaries of the generated characters.
+Draw character boxes, write their prompts, and pass one shared layout to text encoding and layout anchoring. The package includes the editor, background-colour estimation, solid-colour and background-plate anchor nodes, a release node, and three example workflows. The editor defines input regions; these are not guaranteed boundaries of the generated characters.
 
 ![Editor panel with two disjoint character regions](docs/images/editor-panel-c1.png)
 
@@ -49,27 +49,30 @@ https://github.com/Citru-Gan/comfyui-layout-editor
 
 If URL installation is unavailable in your Manager configuration, use Git or ZIP installation above. This package does not need a registry entry for either manual method.
 
-Restart ComfyUI and refresh the browser with **Ctrl+F5**. The four nodes appear under `promptcontrol/couple_bg_anchor`.
+Restart ComfyUI and refresh the browser with **Ctrl+F5**. The five nodes appear under `promptcontrol/couple_bg_anchor`.
 
 ## Quick start
 
-1. Open an example from the template browser, under **Workflow → Browse Templates** (the menu wording depends on the frontend). Alternatively, drag either JSON file below into ComfyUI. ComfyUI discovers examples from the package's [`example_workflows`](example_workflows) folder; see the [template documentation](https://docs.comfy.org/custom-nodes/workflow_templates).
+1. Open an example from the template browser, under **Workflow → Browse Templates** (the menu wording depends on the frontend). Alternatively, drag any JSON file below into ComfyUI. ComfyUI discovers examples from the package's [`example_workflows`](example_workflows) folder; see the [template documentation](https://docs.comfy.org/custom-nodes/workflow_templates).
 2. In **① Load Checkpoint**, select your installed SDXL / Illustrious checkpoint. The saved example model name is `Illustrious\WAI_v17_illustrious.safetensors`; it is a selector value, not a bundled model.
 3. In **② Layout Editor**, edit the global prompt and each character's prompt, then move or resize the boxes. Set `width`, `height` and `gutter` here; their outputs are already connected to the other nodes.
-4. Keep the example settings for the first run, or change the shared seed and sampling controls in **③**.
-5. Run the workflow. **⑥ Result** contains the final image, the layout preview, the anchor mask, the colour-preview image and the selected colour swatch.
+4. Keep the example settings for the first run, or change the main seed and sampling controls in **③**. The Background Plate example also has a separate **③ Background plate seed**, default **1**, connected only to the plate sampler; **③ Seed** connects only to the two main sampling stages.
+5. Run the workflow. In the Preview Colour and Fixed White examples, **⑥ Result** contains the final image, layout preview, anchor mask, colour-preview image and selected colour swatch. In the Background Plate example, it contains the final image, layout preview, background-plate preview and anchor mask.
 6. After a successful run, the editor checks its prompt against the backend output. The matching status reads: `✓ The prompt the backend generated in the last run matches the editor.` This checks the prompt text, not the visual outcome.
 
-| Example | Starting layout | Anchor colour |
+| Example | Starting layout | Anchored area holds |
 |---|---|---|
 | [COUPLE_Layout_Editor_Preview_Colour.json](example_workflows/COUPLE_Layout_Editor_Preview_Colour.json) | A: two touching half-width boxes | `estimate` from a separate preview |
 | [COUPLE_Layout_Editor_Fixed_White.json](example_workflows/COUPLE_Layout_Editor_Fixed_White.json) | C1: two disjoint narrow boxes | `fixed`, white `#FFFFFF` |
+| [COUPLE_Layout_Editor_Background_Plate.json](example_workflows/COUPLE_Layout_Editor_Background_Plate.json) | C1: two disjoint narrow boxes; global prompt `2girls, green meadow, blue sky, looking at viewer` | A background plate sampled from `green meadow, blue sky, scenery, no humans`, with its own seed |
 
-Both examples start at **1024×1024**, batch size **1**, seed **50960261244645**, **30** main sampling steps, **Euler / simple**, **CFG 5**, an empty negative prompt and `gutter = 0.03`.
+All three examples start at **1024×1024**, batch size **1**, main seed **50960261244645**, **30** main sampling steps, **Euler / simple**, **CFG 5**, an empty negative prompt and `gutter = 0.03`.
 
-The colour preview takes the start of a **30-step schedule** and performs **six updates** without anchoring; its **sixth update goes directly to zero noise** before decoding. It is not a separate six-step schedule. Main generation starts again from the same seed, anchors for steps **0–10**, then releases the constraint and completes the remaining **20** steps without adding new noise. The preview updates are additional to the main 30 steps.
+In the Preview Colour and Fixed White examples, the colour preview takes the start of a **30-step schedule** and performs **six updates** without anchoring; its **sixth update goes directly to zero noise** before decoding. It is not a separate six-step schedule. Main generation starts again from the same seed, anchors for steps **0–10**, then releases the constraint and completes the remaining **20** steps without adding new noise. The preview updates are additional to the main 30 steps.
 
 The Fixed White example still executes the connected preview branch; `fixed` mode ignores its image when choosing the colour.
+
+The Background Plate example uses a full **30-step** background-sampling run in **④**, with its own seed and a scene-only prompt. Main generation then anchors to that plate for steps **0–10**, releases the constraint, and completes the remaining **20** steps without adding new noise. The background run is additional to the main 30 steps; it is distinct from the six-update colour preview.
 
 ## Using the editor
 
@@ -104,23 +107,44 @@ The statistics line reports canvas size, gutter width, anchored area (outside pl
 
 ## Node reference
 
-All four nodes use the menu category `promptcontrol/couple_bg_anchor`.
+All five nodes use the menu category `promptcontrol/couple_bg_anchor`.
 
 | Node | Component version | Inputs → outputs | Purpose |
 |---|---|---|---|
 | **PC: COUPLE Layout Editor** | 1.0.1 | `layout_config`, `width`, `height`, `gutter` → `prompt`, `width`, `height`, `gutter`, `layout_preview` | Edits regions and produces the shared COUPLE prompt; `layout_config` is managed by the canvas |
 | **PC: COUPLE Layout Anchor (v2)** | 2.0.0 | `latent`, `vae`, `text`, `color`, `gutter` → `latent`, `free_mask` | Encodes the constant background colour and prepares the anchored latent and noise mask for the first sampling stage |
+| **PC: COUPLE Layout Anchor (Background Plate)** | 1.0.0 | `latent`, `plate`, `text`, `gutter` → `latent`, `free_mask` | Holds the area outside all boxes and in the gutters at a background plate latent during the first sampling stage; use the v2 release node before the second stage |
 | **PC: COUPLE Layout Release (v2)** | 2.0.0 | `latent` → `latent` | Makes the whole canvas free before the second sampling stage |
 | **PC: Background Colour Estimate (v2.1)** | 2.1.0 | `image`, `mode`, `fixed_color` → `color`, `swatch` | Estimates a colour from a preview or passes through the fixed colour |
 
 The editor alone does not apply anchoring. The examples connect its same prompt to Prompt Control's text and LoRA nodes and to the anchor node. Anchor duration is controlled by the two samplers, not by a timer inside the anchor node.
 
-## Choosing the anchor colour
+## Choosing what the anchored area holds
 
-- **`estimate`:** reads the preview's top border and upper side borders, selects bright pixels with low colour variation, and takes their per-channel median. Too few qualifying pixels cause a white fallback. Start with the Preview Colour example for touching regions and a simple light background.
-- **`fixed`:** outputs `fixed_color` directly. Start with the Fixed White example for disjoint boxes on a white background, or choose another constant colour for your own background.
+- **Background plate:** uses scene content in the area outside all boxes and in the gutters. Start with the Background Plate example for scenery such as a meadow and sky, with either disjoint or touching boxes. It also supports dark backgrounds; for a black-background plate, use `simple background, black background, no humans` as the background prompt.
+- **`estimate`:** reads the preview's top border and upper side borders, selects bright pixels with low colour variation, and takes their per-channel median. Too few qualifying pixels cause a white fallback. It produces one colour, so it cannot supply the spatial detail of a scene. Dark or saturated backgrounds can leave too few qualifying pixels; a white anchor can then appear as a white background or a strip between touching boxes. Start with the Preview Colour example for a simple light background.
+- **`fixed`:** outputs `fixed_color` directly. Use it for a specified solid colour, including black (`#000000`) or a saturated colour. The Fixed White example starts with white (`#FFFFFF`).
 
-`fixed_color` does not set the fallback colour in `estimate` mode: that fallback is white. Check the swatch in **⑥ Result** to see the colour actually used.
+`fixed_color` does not set the fallback colour in `estimate` mode: that fallback is white. Check the swatch in **⑥ Result** of either solid-colour example to see the colour actually used.
+
+## Background plate
+
+The Background Plate example first generates a background from a scene-only prompt. The anchor uses that plate's latent in the area outside all character boxes and in the gutters during the first sampling stage. Its mask geometry is the same as the v2 solid-colour anchor. After the v2 release node removes the constraint, the second stage continues denoising across the canvas with the full COUPLE conditioning, including the global and character prompts.
+
+- Describe the same scene in the editor's global prompt and in **④ Background prompt**, and keep `no humans` in the background prompt. Inspect the plate preview before relying on it as a background.
+- If a character box ends above the bottom edge, the area below it is anchored to the background plate during the first stage. Extend the box toward the bottom edge to leave generation space for the character's lower body.
+- Give the plate **its own seed**, different from the main **③ Seed**. The example uses **③ Background plate seed = 1**. Reusing ③ Seed for the plate can make the scenery over-sharpened and over-saturated. If scenery looks over-sharpened or over-saturated, try changing the plate seed and inspect the plate preview alongside the final image.
+- The plate latent must match the canvas latent's height, width and channel count. The node reports an error for a mismatch and does not resize the plate.
+- The example adds a full background-sampling branch to the main generation process.
+
+### Using your own background picture
+
+Connect **Load Image** → resize to the canvas size (for example, **Upscale Image** to 1024×1024) → **VAE Encode**, using the checkpoint's VAE → the anchor's `plate` input. Keep the original canvas latent connected to its `latent` input. The background prompt and plate sampler in **④** are then unnecessary. To avoid running that unused sampling branch, also disconnect or remove its sampled-plate preview output in **⑥**.
+
+- The anchor copies the picture's latent only outside all boxes and in the gutters. Inside the free regions, the example starts character generation from noise.
+- The picture is held during the first stage, from step 0 to *anchor until step*. The second stage continues from that latent after release and can change the background, including its layout, colours and details. Describe the picture's scene in the global prompt so that it also conditions the main generation.
+- Match the picture dimensions to the canvas before encoding and use the checkpoint's VAE to keep the latent format compatible.
+- The separate-seed setting applies to sampled plates; a loaded picture does not need a plate sampler.
 
 ## Prompt format and limits
 
@@ -145,6 +169,9 @@ This editor supports a subset of Prompt Control syntax. Import rejects pixel coo
 | `WARNING: nothing to anchor` (anchor node) or `no area to anchor` (editor) | The layout leaves no outside area or active gutter to constrain. Use the layout preview to check the boxes and `gutter`. Sampling can still proceed without anchoring |
 | The prompt differs from the last backend output | Run again after editing. If the message persists, check that only one copy of the editor is installed |
 | Import or backend format error | Use the supported format above and inspect the generated prompt before running |
+| White background or a white strip between touching boxes despite a scene prompt | Check the colour mode and swatch: `fixed` may be white, or `estimate` may have selected white or fallen back to it. Use the Background Plate example to provide scene content in the anchored area |
+| Over-sharpened or over-saturated scenery in the Background Plate example | Check that **Background plate seed** differs from **Seed**, try another plate seed, and inspect the plate preview |
+| `the plate is …x… but the canvas is …x…; make the plate at the canvas size` | Feed the plate sampler the same Empty Latent as the main branch, or resize a loaded picture to the canvas size before VAE Encode |
 
 ## Local tests
 
@@ -161,9 +188,21 @@ python -B tests/test_bgcolour.py
 
 These checks cover package registration, source consistency, example connections, prompt handling, mask construction, colour estimation and Python–JavaScript agreement. They do not load models or run diffusion sampling. The package-import test uses lightweight substitutes for PyTorch and ComfyUI modules; it does not replace loading the nodes and running the examples in ComfyUI.
 
+`tests/test_plate.py` compares the background-plate anchor with **InvertMask → LatentCompositeMasked → SetLatentNoiseMask** from ComfyUI on real tensors. Use ComfyUI's Python, with PyTorch installed, and pass the ComfyUI directory containing `nodes.py` and `comfy_extras`:
+
+```text
+<ComfyUI Python> -B tests/test_plate.py <ComfyUI directory>
+```
+
+Without the directory argument, the test prints `SKIP` and exits with code 0. A full run checks 126 combinations of prompts, canvas sizes, gutters and batch sizes, plus shape and input-preservation checks; it uses a stub VAE, loads no model weights and generates no images.
+
+Expected results: package **22/22**, editor core **57/57**, Python–JavaScript parity **400/400** cases (**156** valid), region parser **22/22**, layout **13/13**, colour estimation **8/8**, and the plate test **5/5** check groups when run with ComfyUI. A `SKIP` is not a tensor-equivalence pass.
+
 ## Sources and licence
 
-The anchor/release and colour-estimation modules come from [comfyui-layout-anchoring](https://github.com/Citru-Gan/comfyui-layout-anchoring/tree/3c5a2f4c4aa6cf15731266d60cc9bf2516577414/4_layout_anchoring/custom_nodes); their contents are unchanged, with node-module filenames adapted to this combined package.
+The v2 solid-colour anchor/release and v2.1 colour-estimation modules come from [comfyui-layout-anchoring](https://github.com/Citru-Gan/comfyui-layout-anchoring/tree/3c5a2f4c4aa6cf15731266d60cc9bf2516577414/4_layout_anchoring/custom_nodes); their contents are unchanged, with node-module filenames adapted to this combined package.
+
+The background-plate node uses ComfyUI's masked latent-compositing function with the same free mask as the v2 anchor.
 
 The seven reference prompts match the [published experiment configuration](https://github.com/Citru-Gan/comfyui-layout-anchoring/blob/3c5a2f4c4aa6cf15731266d60cc9bf2516577414/5_inputs_and_records/experiment_configuration.md). This repository distributes the usable node package and examples, not experimental records or model weights.
 

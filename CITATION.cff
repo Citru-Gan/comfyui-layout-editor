@@ -4,5 +4,5 @@ type: software
 title: "comfyui-layout-editor"
 authors:
   - name: "Citru-Gan"
-version: "1.0.0"
+version: "1.1.0"
 repository-code: "https://github.com/Citru-Gan/comfyui-layout-editor"

@@ -1,7 +1,7 @@
 """Package checks without ComfyUI (torch and comfy_extras are stubbed). Needs Python 3.10+, numpy and Pillow.
   * the anchor and colour modules are the released files of comfyui-couple-layout-anchor 2.0.0 and
     comfyui-couple-bgcolour 2.1.0 (SHA-256), and the editor uses the same region code;
-  * the folder imports the way ComfyUI loads a custom-node folder and registers exactly the four nodes;
+  * the folder imports the way ComfyUI loads a custom-node folder and registers exactly the five nodes;
   * the editor's JavaScript is where WEB_DIRECTORY points;
   * the example workflows use only ComfyUI core, Prompt Control and this pack, their links are consistent, and the prompt
     copies on the linked text inputs equal what the editor writes.
@@ -26,7 +26,9 @@ RELEASED = {  # file in this pack -> SHA-256 of the released file it must equal
 NODES = {"CoupleLayoutEditor": "PC: COUPLE Layout Editor",
          "CoupleLayoutAnchorV2": "PC: COUPLE Layout Anchor (v2)",
          "CoupleLayoutReleaseV2": "PC: COUPLE Layout Release (v2)",
-         "BackgroundColourEstimateV21": "PC: Background Colour Estimate (v2.1)"}
+         "BackgroundColourEstimateV21": "PC: Background Colour Estimate (v2.1)",
+         "CoupleLayoutAnchorPlate": "PC: COUPLE Layout Anchor (Background Plate)"}
+ANCHORS = {"CoupleLayoutAnchorV2", "CoupleLayoutAnchorPlate"}
 CORE = {"CheckpointLoaderSimple", "EmptyLatentImage", "KSamplerAdvanced", "VAEDecode", "SaveImage", "PreviewImage", "MaskToImage",
         "PrimitiveNode", "MarkdownNote", "Reroute"}
 PROMPT_CONTROL = {"PCLazyTextEncode", "PCLazyLoraLoader"}
@@ -67,7 +69,7 @@ def main():
 
     stub_modules()
     mod = load_like_comfyui()
-    check("the package registers exactly the four nodes", set(mod.NODE_CLASS_MAPPINGS) == set(NODES))
+    check("the package registers exactly the five nodes", set(mod.NODE_CLASS_MAPPINGS) == set(NODES))
     check("display names", mod.NODE_DISPLAY_NAME_MAPPINGS == NODES)
     ok = True
     for k, cls in mod.NODE_CLASS_MAPPINGS.items():
@@ -82,7 +84,7 @@ def main():
     import editor_core as E
     wdir = os.path.join(ROOT, "example_workflows")
     files = sorted(f for f in os.listdir(wdir) if f.endswith(".json"))
-    check("two example workflows", len(files) == 2)
+    check("three example workflows", len(files) == 3)
     for f in files:
         raw = open(os.path.join(wdir, f), encoding="utf-8").read()
         ui = json.loads(raw)
@@ -95,8 +97,9 @@ def main():
         prompt = E.generate_prompt(E.load_config(ed[0]["widgets_values"][0]))
         fed = [l[3] for l in ui["links"] if l[1] == ed[0]["id"] and l[2] == 0]          # targets of the editor's prompt output
         copies = [nodes[t]["widgets_values"][0] for t in fed]
-        check(f"{f}: one editor; its prompt feeds 3 text inputs, whose stored copies equal that prompt",
-              len(ed) == 1 and sorted(nodes[t]["type"] for t in fed) == ["CoupleLayoutAnchorV2", "PCLazyLoraLoader", "PCLazyTextEncode"]
+        fed_types = sorted(nodes[t]["type"] for t in fed)
+        check(f"{f}: one editor; its prompt feeds 3 text inputs (one anchor, LoRA loader, prompt encoder), whose stored copies equal that prompt",
+              len(ed) == 1 and len(fed_types) == 3 and fed_types[0] in ANCHORS and fed_types[1:] == ["PCLazyLoraLoader", "PCLazyTextEncode"]
               and set(copies) == {prompt})
         check(f"{f}: no absolute local paths", not ABS_PATH.search(raw))
     print(f"\n{sum(res)}/{len(res)} passed")
