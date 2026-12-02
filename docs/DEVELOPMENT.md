@@ -4,11 +4,11 @@
 
 ## Versions and reference environment
 
-Package version: **1.1.1**.
+Package version: **1.1.2**.
 
 | Component | Version |
 |---|---|
-| PC: COUPLE Layout Editor | 1.0.2 |
+| PC: COUPLE Layout Editor | 1.0.3 |
 | PC: COUPLE Layout Anchor (v2) | 2.0.0 |
 | PC: COUPLE Layout Anchor (Background Plate) | 1.0.0 |
 | PC: COUPLE Layout Release (v2) | 2.0.0 |
@@ -51,7 +51,7 @@ The five modules `nodes_anchor.py`, `couple_regions.py`, `layout.py`, `nodes_bgc
 
 ### 版本与参考环境
 
-整包版本为**1.1.1**，上表列出五个组件的版本。
+整包版本为**1.1.2**，上表列出五个组件的版本。
 
 实现参考环境为ComfyUI **0.8.0**（`fc0cb10`）、Prompt Control **3.0.0-beta.4**（`f9c5da7`）及ComfyUI前端**1.35.9**。使用ComfyUI所带的Python环境；节点使用NumPy、PyTorch与Pillow。Node.js只用于Python与JavaScript一致性测试和JavaScript语法检查。
 

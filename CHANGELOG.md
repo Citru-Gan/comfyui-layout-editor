@@ -1,5 +1,37 @@
 # Changelog
 
+## 1.1.2
+
+### Fixed
+
+- Fixed the editor canvas, statistics and legend overlapping the generated-prompt area when the node was too short. The canvas now scales to the available space as the node is resized.
+- Editor component version: **1.0.3**.
+
+### Documentation
+
+- Restored the English and Chinese README screenshot with an updated capture of the editor in ComfyUI.
+- Clarified that resizing the node changes the canvas display, not the generated image dimensions.
+
+### Compatibility
+
+- Node interfaces, saved prompts, region coordinates, example workflows and generation logic are unchanged.
+
+### 中文对应
+
+#### 修正
+
+- 修正节点高度不足时，编辑器画布、统计行和图例与生成提示区重叠的问题。调整节点大小时，画布会按可用空间缩放。
+- 编辑器组件版本为**1.0.3**。
+
+#### 文档
+
+- 中英文README恢复展示截图，使用在ComfyUI中截取的新版编辑器面板。
+- 补充说明：调整节点大小只改变画布的显示，不改变生成图像尺寸。
+
+#### 兼容性
+
+- 节点接口、已保存提示词、区域坐标、示例工作流和生成逻辑保持不变。
+
 ## 1.1.1
 
 ### Changed

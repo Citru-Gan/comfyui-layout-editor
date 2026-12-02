@@ -14,7 +14,7 @@ import torch
 from .editor_core import LayoutConfigError, analyse, default_config, load_config, render_preview, stats
 
 log = logging.getLogger("comfyui-couple-layout-editor")
-VERSION = "1.0.2"
+VERSION = "1.0.3"
 DEFAULT_CONFIG = __import__("json").dumps(default_config(), ensure_ascii=False)
 
 

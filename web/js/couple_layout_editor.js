@@ -18,7 +18,7 @@ const CSS = `
 .cle-root button:hover{border-color:#8ab4f8}
 .cle-root button:disabled{opacity:.45;cursor:default}
 .cle-body{display:flex;gap:8px;flex:1;min-height:0}
-.cle-left{flex:1.1;min-width:240px;display:flex;flex-direction:column;gap:4px}
+.cle-left{flex:1.1;min-width:240px;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:4px}
 .cle-canvas-wrap{position:relative;width:100%}
 .cle-canvas{display:block;width:100%;border:1px solid var(--border-color,#555);border-radius:3px;touch-action:none;background:#fff}
 .cle-stats{font-size:12px}
@@ -154,12 +154,12 @@ export class LayoutEditor {
 
     this.canvas = el("canvas", { class: "cle-canvas", tabindex: "0" });
     this.stats = el("div", { class: "cle-stats" });
-    const legend = el("div", { class: "cle-legend" },
+    const legend = this.legend = el("div", { class: "cle-legend" },
       el("span", {}, el("i", { style: "background:#a8a8a8" }), "Outside boxes: anchored"),
       el("span", {}, el("i", { style: "background:#cd463c" }), "Gutters where boxes touch: anchored"),
       el("span", {}, el("i", { style: "background:#8a8f99" }), "Overlap: not anchored"),
       el("span", {}, el("i", { style: "background:#fff" }), "Inside boxes: generated freely"));
-    const left = el("div", { class: "cle-left" }, el("div", { class: "cle-canvas-wrap" }, this.canvas), this.stats, legend);
+    const left = this.left = el("div", { class: "cle-left" }, el("div", { class: "cle-canvas-wrap" }, this.canvas), this.stats, legend);
 
     this.globalTa = el("textarea", { rows: "2", placeholder: "Global prompt (shared by all characters, e.g. 2girls, simple background, …)" });
     this.globalTa.value = this.config.global_prompt || "";
@@ -198,8 +198,9 @@ export class LayoutEditor {
     this.canvas.addEventListener("pointerup", e => this.onUp(e));
     this.canvas.addEventListener("pointercancel", e => this.onUp(e));
     this.canvas.addEventListener("dblclick", e => { const i = this.hitRegion(this.pt(e)); if (i < 0) this.addChar(this.pt(e)); });
+    // redraw when the column changes size (the canvas itself is sized by draw())
     this.ro = new ResizeObserver(() => this.draw());
-    this.ro.observe(this.canvas);
+    this.ro.observe(left);
   }
 
   renderList() {
@@ -416,7 +417,18 @@ export class LayoutEditor {
     const cv = this.canvas;
     if (!cv || !this.maps) return;
     const [W, H] = this.dims();
-    const cssW = cv.clientWidth || 400, cssH = Math.max(40, Math.round(cssW * H / W));
+    // Fit the canvas into the left column: full column width, but no taller than the height left over by the statistics
+    // and the legend, so that nothing spills over the prompt area when the node is shorter than the content.
+    const wrapW = cv.parentElement?.clientWidth || 402;
+    let cssW = Math.max(40, wrapW - 2), cssH = Math.round(cssW * H / W);          // 2 = the canvas border
+    const left = this.left;
+    if (left && left.clientHeight > 0) {
+      const gap = parseFloat(getComputedStyle(left).rowGap) || 0;
+      const availH = Math.floor(left.clientHeight - this.stats.offsetHeight - this.legend.offsetHeight - 2 * gap - 2);
+      if (cssH > availH) { cssH = Math.max(40, availH); cssW = Math.max(40, Math.round(cssH * W / H)); }
+    }
+    cssH = Math.max(40, cssH);
+    cv.style.width = cssW + "px";
     cv.style.height = cssH + "px";
     const dpr = window.devicePixelRatio || 1;
     if (cv.width !== Math.round(cssW * dpr) || cv.height !== Math.round(cssH * dpr)) { cv.width = Math.round(cssW * dpr); cv.height = Math.round(cssH * dpr); }

@@ -1,6 +1,6 @@
 # comfyui-layout-editor
 
-[English](README.md) · 版本 **1.1.1**
+[English](README.md) · 版本 **1.1.2**
 
 在画布上调整人物区域，为每个人物填写提示词，再选择背景内容。本ComfyUI节点包配合[Prompt Control](https://github.com/asagi4/comfyui-prompt-control)使用，提供三个可直接打开的示例工作流。
 
@@ -12,6 +12,8 @@
 - 在采样前段约束人物框外及间隔带的背景，再释放约束完成余下采样。
 
 人物框用于引导布局，生成的人物仍可能越过框线。
+
+![ComfyUI中的COUPLE布局编辑器](docs/images/editor-panel-c1.png)
 
 ## 安装
 

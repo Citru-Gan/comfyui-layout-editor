@@ -1,6 +1,6 @@
 # comfyui-layout-editor
 
-[中文说明](README_zh-CN.md) · Version **1.1.1**
+[中文说明](README_zh-CN.md) · Version **1.1.2**
 
 Draw character regions, write a prompt for each character, and choose what fills the background. This ComfyUI package works with [Prompt Control](https://github.com/asagi4/comfyui-prompt-control) and includes three ready-to-use workflows.
 
@@ -12,6 +12,8 @@ Draw character regions, write a prompt for each character, and choose what fills
 - Hold the background outside the boxes and in the gutters during early sampling, then release it for the remaining steps.
 
 The boxes guide the layout; generated characters can extend beyond them.
+
+![COUPLE Layout Editor in ComfyUI](docs/images/editor-panel-c1.png)
 
 ## Installation
 

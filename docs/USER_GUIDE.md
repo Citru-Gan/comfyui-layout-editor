@@ -4,6 +4,8 @@
 
 ## Editor controls
 
+Resizing the node scales the canvas display to the available space, leaving room for the statistics and legend above the prompt area. It does not change the generated image dimensions set by `width` and `height`.
+
 | Action | Control |
 |---|---|
 | Move a box | Drag inside it |
